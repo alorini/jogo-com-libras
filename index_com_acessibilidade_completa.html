@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Perfil no Gardenscapes</title>
+  <meta name="description" content="Perfil de jogador do Gardenscapes com acessibilidade completa">
+  
+  <style>
+    :root {
+      /* Cores padrão */
+      --bg-primary: linear-gradient(to bottom, #d1f0c4, #ffffff);
+      --bg-secondary: #f1f1f1;
+      --bg-header: #6ab04c;
+      --text-primary: #333;
+      --text-secondary: #386641;
+      --button-bg: #6ab04c;
+      --button-hover: #48913d;
+      --border-color: #6ab04c;
+      --shadow-color: rgba(0, 0, 0, 0.1);
+      
+      /* Cores de alto contraste */
+      --bg-primary-contrast: #000000;
+      --bg-secondary-contrast: #1a1a1a;
+      --bg-header-contrast: #ffffff;
+      --text-primary-contrast: #ffffff;
+      --text-secondary-contrast: #ffff00;
+      --button-bg-contrast: #ffffff;
+      --button-hover-contrast: #cccccc;
+      --border-color-contrast: #ffffff;
+      --shadow-color-contrast: rgba(255, 255, 255, 0.3);
+      
+      /* Tamanho de fonte padrão */
+      --font-size-base: 16px;
+      --font-size-h1: 2rem;
+      --font-size-h2: 1.5rem;
+      --font-size-small: 0.875rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      margin: 0;
+      padding: 0;
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+      font-size: var(--font-size-base);
+      line-height: 1.6;
+    }
+
+    /* Classes para alto contraste */
+    body.high-contrast {
+      background: var(--bg-primary-contrast) !important;
+      color: var(--text-primary-contrast) !important;
+    }
+
+    body.high-contrast header {
+      background: var(--bg-header-contrast) !important;
+      color: var(--text-primary-contrast) !important;
+    }
+
+    body.high-contrast .video-section,
+    body.high-contrast .music-section,
+    body.high-contrast .comments-section,
+    body.high-contrast .hacks-section {
+      background: var(--bg-secondary-contrast) !important;
+      color: var(--text-primary-contrast) !important;
+      border: 2px solid var(--border-color-contrast) !important;
+      box-shadow: 0 0 10px var(--shadow-color-contrast) !important;
+    }
+
+    body.high-contrast h2 {
+      color: var(--text-secondary-contrast) !important;
+    }
+
+    body.high-contrast button {
+      background-color: var(--button-bg-contrast) !important;
+      color: var(--text-primary-contrast) !important;
+      border: 2px solid var(--text-primary-contrast) !important;
+    }
+
+    body.high-contrast button:hover {
+      background-color: var(--button-hover-contrast) !important;
+    }
+
+    body.high-contrast .avatar {
+      border: 5px solid var(--border-color-contrast) !important;
+    }
+
+    body.high-contrast .accessibility-info {
+      background: var(--bg-secondary-contrast) !important;
+      border: 2px solid var(--text-secondary-contrast) !important;
+      color: var(--text-primary-contrast) !important;
+    }
+
+    /* Classes para tamanhos de fonte */
+    body.font-small {
+      --font-size-base: 14px;
+      --font-size-h1: 1.75rem;
+      --font-size-h2: 1.25rem;
+      --font-size-small: 0.75rem;
+    }
+
+    body.font-large {
+      --font-size-base: 18px;
+      --font-size-h1: 2.25rem;
+      --font-size-h2: 1.75rem;
+      --font-size-small: 1rem;
+    }
+
+    body.font-extra-large {
+      --font-size-base: 20px;
+      --font-size-h1: 2.5rem;
+      --font-size-h2: 2rem;
+      --font-size-small: 1.125rem;
+    }
+
+    header {
+      background: var(--bg-header);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    h1 {
+      font-size: var(--font-size-h1);
+      margin: 0;
+    }
+
+    h2 {
+      color: var(--text-secondary);
+      font-size: var(--font-size-h2);
+      transition: color 0.3s ease;
+    }
+
+    small {
+      font-size: var(--font-size-small);
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .avatar {
+      border: 5px solid var(--border-color);
+      border-radius: 50%;
+      width: 150px;
+      height: 150px;
+      background-image: url('https://i.pinimg.com/736x/1e/e7/d0/1ee7d0a83d3a09efb241440acb9b6ae4.jpg');
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 10px;
+      transition: border-color 0.3s ease;
+    }
+
+    .desc {
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .video-section, .music-section, .comments-section, .hacks-section {
+      max-width: 800px;
+      margin-bottom: 40px;
+      padding: 20px;
+      background: var(--bg-secondary);
+      border-radius: 10px;
+      box-shadow: 0 0 10px var(--shadow-color);
+      transition: all 0.3s ease;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: var(--button-bg);
+      border: none;
+      color: white;
+      font-size: var(--font-size-base);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 5px;
+    }
+
+    button:hover {
+      background-color: var(--button-hover);
+    }
+
+    button:focus {
+      outline: 3px solid #007acc;
+      outline-offset: 2px;
+    }
+
+    .dark-mode {
+      background: #1e1e1e;
+      color: #eee;
+    }
+
+    .dark-mode .video-section,
+    .dark-mode .music-section,
+    .dark-mode .comments-section,
+    .dark-mode .hacks-section {
+      background: #2e2e2e;
+      box-shadow: 0 0 10px #000;
+    }
+
+    /* Painel de acessibilidade */
+    .accessibility-panel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      border: 2px solid #007acc;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 10000;
+      min-width: 250px;
+      transition: all 0.3s ease;
+    }
+
+    .accessibility-panel.hidden {
+      transform: translateX(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .accessibility-panel h3 {
+      margin: 0 0 15px 0;
+      color: #007acc;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .accessibility-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .control-group label {
+      font-weight: bold;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    .control-buttons {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .control-buttons button {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      background: #f0f0f0;
+      color: #333;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .control-buttons button:hover {
+      background: #e0e0e0;
+    }
+
+    .control-buttons button.active {
+      background: #007acc;
+      color: white;
+      border-color: #007acc;
+    }
+
+    .accessibility-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #007acc;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 10001;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .accessibility-toggle:hover {
+      background: #005a9e;
+      transform: scale(1.1);
+    }
+
+    /* Estilos para garantir que o VLibras seja sempre visível */
+    [vw] {
+      z-index: 9999 !important;
+    }
+
+    [vw-access-button] {
+      position: fixed !important;
+      right: 20px !important;
+      bottom: 20px !important;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      [vw-access-button] {
+        right: 15px !important;
+        bottom: 15px !important;
+      }
+      
+      .container {
+        padding: 15px;
+      }
+      
+      .video-section, .music-section, .comments-section, .hacks-section {
+        padding: 15px;
+      }
+
+      .accessibility-panel {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+      }
+
+      .accessibility-toggle {
+        top: 10px;
+        right: 10px;
+      }
+    }
+
+    /* Indicador de acessibilidade */
+    .accessibility-info {
+      background: #e8f5e8;
+      border: 1px solid #4caf50;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      font-size: var(--font-size-base);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    /* Melhorias de foco para navegação por teclado */
+    a:focus, button:focus, iframe:focus {
+      outline: 3px solid #007acc;
+      outline-offset: 2px;
+    }
+
+    /* Skip link para navegação por teclado */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 6px;
+      background: #007acc;
+      color: white;
+      padding: 8px;
+      text-decoration: none;
+      border-radius: 4px;
+      z-index: 10002;
+    }
+
+    .skip-link:focus {
+      top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip link para navegação por teclado -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- Botão de toggle do painel de acessibilidade -->
+  <button class="accessibility-toggle" onclick="toggleAccessibilityPanel()" aria-label="Abrir painel de acessibilidade" title="Opções de Acessibilidade">
+    ♿
+  </button>
+
+  <!-- Painel de acessibilidade -->
+  <div class="accessibility-panel hidden" id="accessibilityPanel">
+    <h3>⚙️ Opções de Acessibilidade</h3>
+    <div class="accessibility-controls">
+      <div class="control-group">
+        <label>Contraste:</label>
+        <div class="control-buttons">
+          <button onclick="setContrast('normal')" id="contrast-normal" class="active">Normal</button>
+          <button onclick="setContrast('high')" id="contrast-high">Alto</button>
+        </div>
+      </div>
+      
+      <div class="control-group">
+        <label>Tamanho da Fonte:</label>
+        <div class="control-buttons">
+          <button onclick="setFontSize('small')" id="font-small">Pequena</button>
+          <button onclick="setFontSize('normal')" id="font-normal" class="active">Normal</button>
+          <button onclick="setFontSize('large')" id="font-large">Grande</button>
+          <button onclick="setFontSize('extra-large')" id="font-extra-large">Muito Grande</button>
+        </div>
+      </div>
+      
+      <div class="control-group">
+        <label>Tema:</label>
+        <div class="control-buttons">
+          <button onclick="toggleTheme()" id="theme-toggle">🌙 Modo Escuro</button>
+        </div>
+      </div>
+      
+      <div class="control-group">
+        <label>Resetar:</label>
+        <div class="control-buttons">
+          <button onclick="resetAccessibility()" style="background: #ff6b6b; color: white;">🔄 Restaurar Padrão</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <h1>🌿 Meu Mundo em Gardenscapes 🌷</h1>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <div class="avatar" role="img" aria-label="Avatar do jogador"></div>
+      <div class="desc">
+        <h2>Olá! Sou o(a) Jardineiro(a) XPTO!</h2>
+        <p>Amante de flores, quebra-cabeças e renovações! Já conquistei mais de 1.200 estrelas e completei mais de 50 áreas do jardim. 🏡</p>
+      </div>
+
+      <!-- Informação sobre acessibilidade -->
+      <div class="accessibility-info" role="banner">
+        ♿ <strong>Site Acessível:</strong> Este site possui recursos de acessibilidade completos:
+        <br>• <strong>VLibras:</strong> Clique no ícone azul (canto inferior direito) para tradução em Libras
+        <br>• <strong>Personalização:</strong> Use o botão ♿ (canto superior direito) para ajustar contraste e fonte
+      </div>
+
+      <section class="video-section">
+        <h2>🎥 Trailer do Jogo</h2>
+        <iframe 
+          width="100%" 
+          height="315" 
+          src="https://www.youtube.com/embed/eb0PpTVVdkk" 
+          frameborder="0" 
+          allowfullscreen
+          title="Trailer do jogo Gardenscapes"
+          aria-label="Vídeo do trailer do jogo Gardenscapes">
+        </iframe>
+        <p><small>💡 Dica: Ative as legendas (CC) no vídeo para melhor acessibilidade.</small></p>
+      </section>
+
+      <section class="music-section">
+        <h2>🎶 Música Tema</h2>
+        <audio id="bgMusic" loop aria-label="Música tema do site">
+          <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+          Seu navegador não suporta áudio.
+        </audio>
+        <button onclick="toggleMusic()" aria-label="Tocar ou pausar música tema">Tocar / Pausar Música</button>
+        <p><small>🔊 Música de fundo opcional para ambientação do site.</small></p>
+      </section>
+
+      <section class="comments-section">
+        <h2>📝 Comentários sobre as Fases</h2>
+        <ul>
+          <li>💡 Fase 72: Dica — foque nas bombas combinadas com arco-íris!</li>
+          <li>🔥 Fase 104: Melhor usar dinamite + foguete para limpar colunas!</li>
+          <li>🏆 Fase 195: Espere até os blocos aparecerem antes de usar boosts!</li>
+        </ul>
+      </section>
+
+      <section class="hacks-section">
+        <h2>⚙️ Manhas & Hacks (sem trapaça!)</h2>
+        <ul>
+          <li>🌟 Jogue sempre o bônus diário: acumule moedas e boosters.</li>
+          <li>💸 Economize moedas para fases realmente difíceis.</li>
+          <li>🎯 Não gaste movimentos à toa nos primeiros segundos.</li>
+          <li>🚫 Evite "hacks" que prometem vidas infinitas — são arriscados!</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================= -->
+  <!-- IMPLEMENTAÇÃO DO VLIBRAS WIDGET          -->
+  <!-- ========================================= -->
+  
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  
+  <script>
+    // Inicializa o VLibras Widget
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+    
+    // Aguarda o carregamento completo da página
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('VLibras Widget carregado com sucesso!');
+      
+      // Verifica se o widget foi carregado corretamente
+      setTimeout(function() {
+        if (typeof window.VLibras !== 'undefined') {
+          console.log('✅ VLibras está funcionando');
+        } else {
+          console.warn('⚠️ Erro ao carregar VLibras');
+        }
+      }, 2000);
+    });
+    
+    // Configurações adicionais para dispositivos móveis
+    if (window.innerWidth <= 768) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const vlibrasContainer = document.querySelector('[vw]');
+        if (vlibrasContainer) {
+          vlibrasContainer.style.position = 'fixed';
+          vlibrasContainer.style.zIndex = '9999';
+        }
+      });
+    }
+
+    // ========================================= 
+    // FUNCIONALIDADES DE ACESSIBILIDADE
+    // =========================================
+
+    // Variáveis de estado
+    let isDarkMode = false;
+    let currentContrast = 'normal';
+    let currentFontSize = 'normal';
+
+    // Função para alternar o painel de acessibilidade
+    function toggleAccessibilityPanel() {
+      const panel = document.getElementById('accessibilityPanel');
+      panel.classList.toggle('hidden');
+    }
+
+    // Função para definir contraste
+    function setContrast(level) {
+      const body = document.body;
+      
+      // Remove classes anteriores
+      body.classList.remove('high-contrast');
+      
+      // Remove active de todos os botões de contraste
+      document.querySelectorAll('[id^="contrast-"]').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      if (level === 'high') {
+        body.classList.add('high-contrast');
+        document.getElementById('contrast-high').classList.add('active');
+      } else {
+        document.getElementById('contrast-normal').classList.add('active');
+      }
+      
+      currentContrast = level;
+      saveAccessibilitySettings();
+    }
+
+    // Função para definir tamanho da fonte
+    function setFontSize(size) {
+      const body = document.body;
+      
+      // Remove classes anteriores
+      body.classList.remove('font-small', 'font-large', 'font-extra-large');
+      
+      // Remove active de todos os botões de fonte
+      document.querySelectorAll('[id^="font-"]').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      if (size !== 'normal') {
+        body.classList.add('font-' + size);
+      }
+      
+      document.getElementById('font-' + size).classList.add('active');
+      currentFontSize = size;
+      saveAccessibilitySettings();
+    }
+
+    // Função para alternar tema escuro
+    function toggleTheme() {
+      document.body.classList.toggle("dark-mode");
+      isDarkMode = !isDarkMode;
+      
+      const themeButton = document.getElementById('theme-toggle');
+      themeButton.textContent = isDarkMode ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+      
+      saveAccessibilitySettings();
+    }
+
+    // Função para resetar acessibilidade
+    function resetAccessibility() {
+      setContrast('normal');
+      setFontSize('normal');
+      
+      if (isDarkMode) {
+        toggleTheme();
+      }
+      
+      localStorage.removeItem('accessibilitySettings');
+    }
+
+    // Função para salvar configurações
+    function saveAccessibilitySettings() {
+      const settings = {
+        contrast: currentContrast,
+        fontSize: currentFontSize,
+        darkMode: isDarkMode
+      };
+      localStorage.setItem('accessibilitySettings', JSON.stringify(settings));
+    }
+
+    // Função para carregar configurações salvas
+    function loadAccessibilitySettings() {
+      const saved = localStorage.getItem('accessibilitySettings');
+      if (saved) {
+        const settings = JSON.parse(saved);
+        
+        if (settings.contrast) {
+          setContrast(settings.contrast);
+        }
+        
+        if (settings.fontSize) {
+          setFontSize(settings.fontSize);
+        }
+        
+        if (settings.darkMode && !isDarkMode) {
+          toggleTheme();
+        }
+      }
+    }
+
+    // Função para fechar painel com ESC
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const panel = document.getElementById('accessibilityPanel');
+        if (!panel.classList.contains('hidden')) {
+          panel.classList.add('hidden');
+        }
+      }
+    });
+
+    // ========================================= 
+    // SCRIPTS ORIGINAIS DO SITE
+    // =========================================
+
+    const music = document.getElementById("bgMusic");
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+      } else {
+        music.play();
+      }
+      isPlaying = !isPlaying;
+    }
+
+    // Carrega configurações ao inicializar
+    document.addEventListener('DOMContentLoaded', function() {
+      loadAccessibilitySettings();
+    });
+  </script>
+
+</body>
+</html>
+
